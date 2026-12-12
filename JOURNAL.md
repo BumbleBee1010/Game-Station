@@ -10,7 +10,7 @@
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
-| Week 4 | Tier 3 | 31h | 8 |
+| Week 4 | Tier 3 | 31.25h | 8 |
 
 ## Contents
 
@@ -206,7 +206,7 @@ I did my reals and everything and all my files are synced/ added to my git repos
 
 ### 2026-12-12: # Doing review stuff
 
-**0.75h**
+**1h**
 
 # Doing review stuff
 I added the editable files for the PCB onto my GitHub and wrote a bit about it in the Readme. It is in a zip file and I included all the 3 iterations of the PCB for reference if someone wanted.
