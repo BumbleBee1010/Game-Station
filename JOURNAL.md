@@ -10,7 +10,7 @@
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
-| Week 4 | Tier 3 | 30.5h | 8 |
+| Week 4 | Tier 3 | 31h | 8 |
 
 ## Contents
 
@@ -83,12 +83,17 @@ I started looking for parts, finding cheap ones and deciding which ones i wanted
 
 ### 2026-10-30: ## PCB layout
 
-**8h**
+**8.5h**
 
 ## PCB layout
 I had a struggle figuring out a good layout, the pieces started in a jumbled mess but after 3 iterations and a hand drawn sketch, I figured out a rough layout and then translated it onto my computer. I tried my best to keep everything symmetrical and neat. I wired the GND through a copper pour, and I did the copper pour in the top and bottom layer to reduce electrical interference.
 
 ![image](https://halflife.hackclub-assets.com/sessions/91HF73JHUwEio9xtrq7tRJvOd8KiT0lT/59f3ca1de7fb952d837fe1cd81a2139bfbdaf6207fee9d460ab8993a1e16b17e.png)
+*from
+
+![image](https://halflife.hackclub-assets.com/sessions/91HF73JHUwEio9xtrq7tRJvOd8KiT0lT/422506d8e2dc04ac7b31a481e05cfadf5480386d969f32f64b4519a077e20d5d.png)
+
+*to
 
 ![image](https://halflife.hackclub-assets.com/sessions/91HF73JHUwEio9xtrq7tRJvOd8KiT0lT/fecb709269ac2ffc5071c6f949e205fb1beac321353b68539f03640e85804bcb.png)
 
