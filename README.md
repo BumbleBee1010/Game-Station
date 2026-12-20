@@ -42,4 +42,4 @@ My bill of materials adds up to quite a lot but is all necessary for the project
 | Pin Headers | 1 | AliExpress | $1.64 | $1.64 | [AliExpress](https://www.aliexpress.com/item/4000873858801.html) |
 | Custom PCB | 1 | JLCPCB | $4.00 | $4.00 | [JLCPCB](https://jlc3dp.com/shopcart/cart) |
 | Estimated total shipping | 1 | — | — | $2.60 | — |
-
+| Estimated total  | — | — | — | $98.67 | — |
