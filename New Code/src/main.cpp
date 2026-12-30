@@ -14,6 +14,22 @@ const int leftDPadPin = 0;
 const int rightDPadPin = 1;
 const int faderPin = 2;
 
+String readLeftDPad(int val) {
+  if (val < 300) return "NONE";
+  if (val < 895) return "SW4";
+  if (val < 1470) return "SW3";
+  if (val < 2100) return "SW2";
+  return "SW1";
+}
+
+String readRightDPad(int val) {
+  if (val < 300) return "NONE";
+  if (val < 895) return "SW5";
+  if (val < 1470) return "SW6";
+  if (val < 2100) return "SW7";
+  return "SW8";
+}
+
 void setup() {
   Serial.begin(115200);
   Wire.begin(22, 23);
@@ -33,7 +49,10 @@ void loop() {
   int leftVal = analogRead(leftDPadPin);
   int rightVal = analogRead(rightDPadPin);
   int faderVal = analogRead(faderPin);
-  int faderPct = map(faderVal, 0, 4095, 0, 100);
+  int faderPct = constrain(map(faderVal, 0, 3280, 0, 100), 0, 100);
+
+  String leftBtn = readLeftDPad(leftVal);
+  String rightBtn = readRightDPad(rightVal);
 
   sensors_event_t accel;
   sensors_event_t gyro;
@@ -44,9 +63,9 @@ void loop() {
 
   display.setCursor(0, 0);
   display.print("L:");
-  display.print(leftVal);
+  display.print(leftBtn);
   display.print(" R:");
-  display.print(rightVal);
+  display.print(rightBtn);
 
   display.setCursor(0, 11);
   display.print("Slider: ");
