@@ -58,7 +58,9 @@ void loop() {
   int leftVal = analogRead(leftDPadPin);
   int rightVal = analogRead(rightDPadPin);
   int faderVal = analogRead(faderPin);
-  int faderPct = constrain(map(faderVal, 0, 3280, 0, 100), 0, 100);
+  float norm = constrain((float)faderVal / 3280.0, 0.0, 1.0);
+  int faderPct = (int)round(pow(norm, 0.45) * 100.0);
+
 
   String leftBtn = readLeftDPad(leftVal);
   String rightBtn = readRightDPad(rightVal);
