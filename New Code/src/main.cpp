@@ -2,27 +2,27 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-#include "SparkFunLSM6DS3.h"
+#include <Adafruit_LSM6DS3.h>
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 32
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
-LSM6DS3 myIMU(I2C_MODE, 0x6B);
+Adafruit_LSM6DS3 lsm6ds3;
 
-const int leftDPadPin = D0;
-const int rightDPadPin = D1;
-const int faderPin = D2;
+const int leftDPadPin = 0;
+const int rightDPadPin = 1;
+const int faderPin = 2;
 
 void setup() {
   Serial.begin(115200);
-  Wire.begin(D4, D5);
+  Wire.begin(22, 23);
 
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
     while (true);
   }
 
-  myIMU.begin();
+  lsm6ds3.begin_I2C(0x6A);
 
   display.clearDisplay();
   display.setTextSize(1);
@@ -35,8 +35,10 @@ void loop() {
   int faderVal = analogRead(faderPin);
   int faderPct = map(faderVal, 0, 4095, 0, 100);
 
-  float tiltX = myIMU.readFloatAccelX();
-  float tiltY = myIMU.readFloatAccelY();
+  sensors_event_t accel;
+  sensors_event_t gyro;
+  sensors_event_t temp;
+  lsm6ds3.getEvent(&accel, &gyro, &temp);
 
   display.clearDisplay();
 
@@ -53,9 +55,9 @@ void loop() {
 
   display.setCursor(0, 22);
   display.print("X:");
-  display.print(tiltX, 2);
+  display.print(accel.acceleration.x, 1);
   display.print(" Y:");
-  display.print(tiltY, 2);
+  display.print(accel.acceleration.y, 1);
 
   display.display();
   delay(50);
