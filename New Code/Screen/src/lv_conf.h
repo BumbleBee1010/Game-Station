@@ -1,30 +1,13 @@
-#ifndef __ASSEMBLY__
-
 #ifndef LV_CONF_H
 #define LV_CONF_H
 
-#include <stdint.h>
+#define LV_COLOR_DEPTH 16
 
-#define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_RGB565
-
-#define LV_USE_STDLIB_MALLOC    LV_STDLIB_CUSTOM
+/* Use LVGL built-in memory allocator (avoids stdlib.h in assembly files) */
+#define LV_USE_STDLIB_MALLOC    LV_STDLIB_BUILTIN
 #define LV_USE_STDLIB_STRING    LV_STDLIB_BUILTIN
 #define LV_USE_STDLIB_SPRINTF   LV_STDLIB_BUILTIN
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-void *ps_malloc(size_t size);
-void *ps_realloc(void *ptr, size_t size);
-void free(void *ptr);
-#ifdef __cplusplus
-}
-#endif
-
-#define LV_MALLOC_CUSTOM_INCLUDE <stdlib.h>
-#define lv_malloc_core(size)         ps_malloc(size)
-#define lv_realloc_core(ptr, size)   ps_realloc(ptr, size)
-#define lv_free_core(ptr)            free(ptr)
+#define LV_MEM_SIZE             (128 * 1024U)
 
 #define LV_DEF_REFR_PERIOD 16
 
@@ -61,6 +44,9 @@ void free(void *ptr);
 #define LV_USE_VECTOR_GRAPHIC 0
 #define LV_USE_THORVG_INTERNAL 0
 
-#endif /* LV_CONF_H */
+/* Disable ARM Neon/Helium assembly on ESP32-S3 (Xtensa) */
+#define LV_USE_DRAW_SW_ASM      LV_DRAW_SW_ASM_NONE
+#define LV_USE_NATIVE_HELIUM_ASM 0
+#define LV_USE_DRAW_ARM2D_SYNC   0
 
-#endif /* __ASSEMBLY__ */
+#endif /* LV_CONF_H */
