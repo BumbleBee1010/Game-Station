@@ -12,7 +12,7 @@ Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
     8, 3, 46, 9, 1,
     0, 8, 4, 8,
     0, 8, 4, 8,
-    1, 12000000
+    1, 14000000
 );
 
 Arduino_RGB_Display *gfx = new Arduino_RGB_Display(
@@ -37,11 +37,15 @@ uint32_t my_tick_get_cb(void) {
 
 void setup() {
     Serial.begin(115200);
+    delay(300);
+    Serial.printf("PSRAM Size: %d bytes\n", ESP.getPsramSize());
 
     pinMode(GFX_BL, OUTPUT);
-    digitalWrite(GFX_BL, HIGH);
+    analogWrite(GFX_BL, 120);
 
-    gfx->begin();
+    if (!gfx->begin()) {
+        Serial.println("gfx->begin() failed!");
+    }
     gfx->fillScreen(RGB565_BLACK);
 
     lv_init();
@@ -58,6 +62,7 @@ void setup() {
     lv_display_set_buffers(disp, disp_draw_buf, NULL, buf_size, LV_DISPLAY_RENDER_MODE_PARTIAL);
 
     ui_init();
+    Serial.println("UI Ready!");
 }
 
 void loop() {
