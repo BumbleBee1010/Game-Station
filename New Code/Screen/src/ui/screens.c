@@ -12,66 +12,17 @@
 
 objects_t objects;
 
-static const char *screen_names[] = { "Start", "Pong", "Test" };
-static const char *object_names[] = { "start", "pong", "test", "obj0", "btn_start", "obj1", "btn_test", "obj2", "btn_back_pong", "left_paddle", "right_paddle", "ball", "right_score", "left_score", "btn_back_test", "obj3", "left_up", "left_down", "left_right", "left_left", "right_a", "right_c", "right_b", "right_d", "player_label" };
-
 //
 // Event handlers
 //
 
 lv_obj_t *tick_value_change_obj;
 
-static void event_handler_cb_start_btn_start(lv_event_t *e) {
-    lv_event_code_t event = lv_event_get_code(e);
-    void *flowState = lv_event_get_user_data(e);
-    (void)flowState;
-    
-    if (event == LV_EVENT_CLICKED) {
-        e->user_data = (void *)0;
-        flowPropagateValueLVGLEvent(flowState, 2, 0, e);
-    }
-}
-
-static void event_handler_cb_start_btn_test(lv_event_t *e) {
-    lv_event_code_t event = lv_event_get_code(e);
-    void *flowState = lv_event_get_user_data(e);
-    (void)flowState;
-    
-    if (event == LV_EVENT_CLICKED) {
-        e->user_data = (void *)0;
-        flowPropagateValueLVGLEvent(flowState, 4, 0, e);
-    }
-}
-
-static void event_handler_cb_pong_btn_back_pong(lv_event_t *e) {
-    lv_event_code_t event = lv_event_get_code(e);
-    void *flowState = lv_event_get_user_data(e);
-    (void)flowState;
-    
-    if (event == LV_EVENT_CLICKED) {
-        e->user_data = (void *)0;
-        flowPropagateValueLVGLEvent(flowState, 2, 0, e);
-    }
-}
-
-static void event_handler_cb_test_btn_back_test(lv_event_t *e) {
-    lv_event_code_t event = lv_event_get_code(e);
-    void *flowState = lv_event_get_user_data(e);
-    (void)flowState;
-    
-    if (event == LV_EVENT_CLICKED) {
-        e->user_data = (void *)0;
-        flowPropagateValueLVGLEvent(flowState, 0, 0, e);
-    }
-}
-
 //
 // Screens
 //
 
 void create_screen_start() {
-    void *flowState = getFlowState(0, 0);
-    (void)flowState;
     lv_obj_t *obj = lv_obj_create(0);
     objects.start = obj;
     lv_obj_set_pos(obj, 0, 0);
@@ -106,7 +57,6 @@ void create_screen_start() {
             objects.btn_start = obj;
             lv_obj_set_pos(obj, 340, 189);
             lv_obj_set_size(obj, 100, 50);
-            lv_obj_add_event_cb(obj, event_handler_cb_start_btn_start, LV_EVENT_ALL, flowState);
             lv_obj_set_style_bg_color(obj, lv_color_hex(0x333333), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_color(obj, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_width(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -135,7 +85,6 @@ void create_screen_start() {
             objects.btn_test = obj;
             lv_obj_set_pos(obj, 340, 255);
             lv_obj_set_size(obj, 100, 50);
-            lv_obj_add_event_cb(obj, event_handler_cb_start_btn_test, LV_EVENT_ALL, flowState);
             lv_obj_set_style_bg_color(obj, lv_color_hex(0x333333), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_color(obj, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_width(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -160,13 +109,9 @@ void create_screen_start() {
 }
 
 void tick_screen_start() {
-    void *flowState = getFlowState(0, 0);
-    (void)flowState;
 }
 
 void create_screen_pong() {
-    void *flowState = getFlowState(0, 1);
-    (void)flowState;
     lv_obj_t *obj = lv_obj_create(0);
     objects.pong = obj;
     lv_obj_set_pos(obj, 0, 0);
@@ -200,7 +145,6 @@ void create_screen_pong() {
             objects.btn_back_pong = obj;
             lv_obj_set_pos(obj, -10, -10);
             lv_obj_set_size(obj, 67, 26);
-            lv_obj_add_event_cb(obj, event_handler_cb_pong_btn_back_pong, LV_EVENT_ALL, flowState);
             lv_obj_set_style_pad_top(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_pad_bottom(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_pad_left(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -312,13 +256,9 @@ void create_screen_pong() {
 }
 
 void tick_screen_pong() {
-    void *flowState = getFlowState(0, 1);
-    (void)flowState;
 }
 
 void create_screen_test() {
-    void *flowState = getFlowState(0, 2);
-    (void)flowState;
     lv_obj_t *obj = lv_obj_create(0);
     objects.test = obj;
     lv_obj_set_pos(obj, 0, 0);
@@ -335,7 +275,6 @@ void create_screen_test() {
             objects.btn_back_test = obj;
             lv_obj_set_pos(obj, -10, -10);
             lv_obj_set_size(obj, 67, 26);
-            lv_obj_add_event_cb(obj, event_handler_cb_test_btn_back_test, LV_EVENT_ALL, flowState);
             lv_obj_set_style_pad_top(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_pad_bottom(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_pad_left(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -533,8 +472,6 @@ void create_screen_test() {
 }
 
 void tick_screen_test() {
-    void *flowState = getFlowState(0, 2);
-    (void)flowState;
 }
 
 typedef void (*tick_screen_func_t)();
@@ -623,12 +560,16 @@ ext_font_desc_t fonts[] = {
 };
 
 //
+// Color themes
+//
+
+uint32_t active_theme_index = 0;
+
+//
 //
 //
 
 void create_screens() {
-    
-    eez_flow_init_fonts(fonts, sizeof(fonts) / sizeof(ext_font_desc_t));
 
 // Set default LVGL theme
     lv_display_t *dispp = lv_display_get_default();
@@ -636,9 +577,6 @@ void create_screens() {
     lv_display_set_theme(dispp, theme);
     
     // Initialize screens
-    eez_flow_init_screen_names(screen_names, sizeof(screen_names) / sizeof(const char *));
-    eez_flow_init_object_names(object_names, sizeof(object_names) / sizeof(const char *));
-    
     // Create screens
     create_screen_start();
     create_screen_pong();

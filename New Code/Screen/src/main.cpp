@@ -59,6 +59,5 @@ void setup() {
 
 void loop() {
     lv_timer_handler();
-    ui_tick();
     delay(5);
 }
