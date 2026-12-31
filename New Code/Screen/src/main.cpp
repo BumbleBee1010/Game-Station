@@ -12,7 +12,7 @@ Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
     8, 3, 46, 9, 1,
     0, 8, 4, 8,
     0, 8, 4, 8,
-    1, 16000000
+    1, 12000000
 );
 
 Arduino_RGB_Display *gfx = new Arduino_RGB_Display(
@@ -47,8 +47,11 @@ void setup() {
     lv_init();
     lv_tick_set_cb(my_tick_get_cb);
 
-    size_t buf_size = screenWidth * screenHeight / 10 * sizeof(lv_color_t);
-    disp_draw_buf = (lv_color_t *)ps_malloc(buf_size);
+    size_t buf_size = screenWidth * 40 * sizeof(lv_color_t);
+    disp_draw_buf = (lv_color_t *)heap_caps_malloc(buf_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!disp_draw_buf) {
+        disp_draw_buf = (lv_color_t *)malloc(buf_size);
+    }
 
     disp = lv_display_create(screenWidth, screenHeight);
     lv_display_set_flush_cb(disp, my_disp_flush);
