@@ -57,6 +57,9 @@ void free(void *ptr);
 #define LV_USE_SLIDER    1
 #define LV_USE_IMAGE     1
 
+#define LV_USE_VECTOR_GRAPHIC 0
+#define LV_USE_THORVG_INTERNAL 0
+
 #endif
 
 // standard to make LVGL to work
