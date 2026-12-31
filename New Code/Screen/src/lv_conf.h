@@ -45,7 +45,7 @@
 #define LV_USE_THORVG_INTERNAL 0
 
 /* Disable ARM Neon/Helium assembly on ESP32-S3 (Xtensa) */
-#define LV_USE_DRAW_SW_ASM      LV_DRAW_SW_ASM_NONE
+#define LV_USE_DRAW_SW_ASM       0
 #define LV_USE_NATIVE_HELIUM_ASM 0
 #define LV_USE_DRAW_ARM2D_SYNC   0
 
