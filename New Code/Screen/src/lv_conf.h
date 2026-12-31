@@ -1,3 +1,5 @@
+#ifndef __ASSEMBLY__
+
 #ifndef LV_CONF_H
 #define LV_CONF_H
 
@@ -48,7 +50,6 @@ void free(void *ptr);
 #define LV_FONT_MONTSERRAT_46 1
 #define LV_FONT_MONTSERRAT_48 1
 
-
 #define LV_FONT_DEFAULT &lv_font_montserrat_14
 
 #define LV_USE_LABEL     1
@@ -60,6 +61,6 @@ void free(void *ptr);
 #define LV_USE_VECTOR_GRAPHIC 0
 #define LV_USE_THORVG_INTERNAL 0
 
-#endif
+#endif /* LV_CONF_H */
 
-// standard to make LVGL to work
+#endif /* __ASSEMBLY__ */
