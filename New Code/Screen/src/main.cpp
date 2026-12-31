@@ -41,7 +41,7 @@ void setup() {
     Serial.printf("PSRAM Size: %d bytes\n", ESP.getPsramSize());
 
     pinMode(GFX_BL, OUTPUT);
-    analogWrite(GFX_BL, 120);
+    digitalWrite(GFX_BL, HIGH);
 
     if (!gfx->begin()) {
         Serial.println("gfx->begin() failed!");
