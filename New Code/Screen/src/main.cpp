@@ -42,7 +42,7 @@ void setup() {
     digitalWrite(GFX_BL, HIGH);
 
     gfx->begin();
-    gfx->fillScreen(BLACK);
+    gfx->fillScreen(RGB565_BLACK);
 
     lv_init();
     lv_tick_set_cb(my_tick_get_cb);
